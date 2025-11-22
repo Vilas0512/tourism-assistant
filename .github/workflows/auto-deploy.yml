@@ -1,0 +1,39 @@
+name: Auto Deploy Check
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deployment Status
+        run: |
+          echo "✅ Code pushed to GitHub successfully!"
+          echo "📦 Repository: https://github.com/Vilas0512/tourism-assistant"
+          echo ""
+          echo "🚀 Quick Deploy Options:"
+          echo ""
+          echo "1. RENDER (Easiest):"
+          echo "   → Go to https://render.com"
+          echo "   → New Web Service"
+          echo "   → Connect GitHub repo: Vilas0512/tourism-assistant"
+          echo "   → Build: pip install -r requirements.txt"
+          echo "   → Start: gunicorn app:app"
+          echo "   → Deploy automatically on every push!"
+          echo ""
+          echo "2. RAILWAY (Auto-detects Flask):"
+          echo "   → Go to https://railway.app"
+          echo "   → New Project → GitHub Repo"
+          echo "   → Select: Vilas0512/tourism-assistant"
+          echo "   → Auto-deploys!"
+          echo ""
+          echo "3. VERCEL:"
+          echo "   → Go to https://vercel.com"
+          echo "   → Import Git Repository"
+          echo "   → Select: Vilas0512/tourism-assistant"
+          echo "   → Framework: Other"
+          echo "   → Build: pip install -r requirements.txt && pip install gunicorn"
+          echo "   → Start: gunicorn app:app"
+

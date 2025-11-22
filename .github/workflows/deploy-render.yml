@@ -1,0 +1,22 @@
+name: Deploy to Render
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Deploy to Render
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+        run: |
+          echo "To enable auto-deploy to Render:"
+          echo "1. Go to https://render.com and connect your GitHub repo"
+          echo "2. Render will auto-deploy on every push"
+          echo "3. Or add RENDER_API_KEY secret to use API deployment"
+
